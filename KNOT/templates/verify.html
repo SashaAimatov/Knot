@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>KNOT - Подтверждение</title>
+    <style>
+        body { font-family: Arial; background: #f0f2f5; display: flex; justify-content: center; padding: 50px; }
+        .container { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); width: 300px; }
+        h1 { text-align: center; color: #1a73e8; }
+        input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 5px; }
+        button { width: 100%; padding: 10px; background: #1a73e8; color: white; border: none; border-radius: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>KNOT</h1>
+        <h2 style="text-align: center;">Подтверждение</h2>
+
+        <p>Код отправлен на: <strong>{{ email }}</strong></p>
+
+        <form method="POST" action="/verify_code">
+            <input type="hidden" name="email" value="{{ email }}">
+            <input type="text" name="code" placeholder="Введите код" maxlength="6" required>
+            <button type="submit">Подтвердить</button>
+        </form>
+    </div>
+</body>
+</html>
